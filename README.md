@@ -6,21 +6,10 @@
 
 Tiny LIS: shortest Python solution for the make.fun `u-bryanphan-tiny-lis-shortest-python-subsequence-d1ead817` bounty.
 
-## Run
+`python main.py` reads the single `/input/<id>.in` and writes `/output/<id>.out`.
 
-```bash
-python main.py
-```
-
-Reads the single test file in `/input`, writes `<name>.out` to `/output`.
-
-## Approach
-
-Patience sorting: keep `tails`, where `tails[k]` is the smallest possible tail of an
-increasing subsequence of length `k+1`. For each value, `bisect_left` finds the slot to
-replace (or append), so the answer is `len(tails)`. O(n log n) per case, strictly
-increasing (equal values never extend a run).
-
-## License
+Patience sorting: `tails[k]` is the smallest tail of an increasing run of length `k+1`;
+`bisect_left` picks the slot to replace or append, so the answer is `len(tails)`.
+O(n log n) per case, strictly increasing (equal values never extend a run).
 
 MIT — see [LICENSE](LICENSE).
